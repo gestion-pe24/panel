@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Sistema de Gestión</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#0C4A6E">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  html, body { margin: 0; height: 100%; background: #F3F9FD; font-family: Arial, sans-serif; }
+  #sistema { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #espera { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #0C4A6E; background: #F3F9FD; transition: opacity .3s; }
+  #espera img { width: 96px; height: 96px; border-radius: 18px; background: #fff; box-shadow: 0 4px 16px rgba(12,74,110,.15); }
+  #espera.listo { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="espera"><img src="logo.png" alt="M&amp;R Soluciones"><div>Cargando el Sistema de Gestión…</div></div>
+<iframe id="sistema" title="Sistema de Gestión" allow="clipboard-write"></iframe>
+<script>
+  // ▼▼▼ Pegue aquí, entre las comillas, su enlace de Apps Script que termina en /exec ▼▼▼
+  var ENLACE = 'https://script.google.com/macros/s/AKfycbyXf24h6zN84zQ1p15eUkmfCxvww-TtcdmCFqKSktWDVgBYEqRCuOCZR746meWa1n6Kvg/exec';
+  // ▲▲▲ Solo cambie esa línea ▲▲▲
+
+  var marco = document.getElementById('sistema');
+  var espera = document.getElementById('espera');
+  if (ENLACE.indexOf('/exec') < 0) {
+    espera.lastChild.textContent = 'Falta pegar el enlace /exec en el archivo index.html.';
+  } else {
+    marco.onload = function () { espera.className = 'listo'; };
+    marco.src = ENLACE.replace(/\/u\/\d+\//, '/');
+  }
+</script>
+</body>
+</html>
